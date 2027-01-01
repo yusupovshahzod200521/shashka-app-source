@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#0b1118">
-  <meta name="description" content="Shashka — rus shashkasi (8×8). Botga qarshi, do‘st bilan onlayn yoki bir telefonda 2 kishi o‘ynang.">
+  <meta name="description" content="Shashka — rus shashkasi (8×8). Tasodifiy raqib, nikneym bilan topish yoki botga qarshi o‘ynang.">
   <title>Shashka — Rus shashkasi</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131c28'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23f4ead6'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23d8c29e'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23b07a23'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
@@ -27,6 +27,9 @@
       <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9.6 9.3a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.3 1-1.3 2"/>
       <circle cx="12" cy="17" r="1.2" fill="currentColor"/>
     </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zM19.4 13.5l1.5 1.2-1.5 2.6-1.9-.5a7.5 7.5 0 0 1-1.7 1l-.3 1.9h-3l-.3-1.9a7.5 7.5 0 0 1-1.7-1l-1.9.5-1.5-2.6 1.5-1.2a7.6 7.6 0 0 1 0-2l-1.5-1.2 1.5-2.6 1.9.5a7.5 7.5 0 0 1 1.7-1l.3-1.9h3l.3 1.9a7.5 7.5 0 0 1 1.7 1l1.9-.5 1.5 2.6-1.5 1.2a7.6 7.6 0 0 1 0 2z"/>
+    </symbol>
     <symbol id="i-undo" viewBox="0 0 24 24">
       <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 7 4 11.5 8.5 16M4.5 11.5H14a5.5 5.5 0 0 1 0 11h-2"/>
     </symbol>
@@ -41,6 +44,13 @@
     </symbol>
     <symbol id="i-share" viewBox="0 0 24 24">
       <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V4m0 0L8 8m4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
+    </symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4.2l10.6-10.6a2.1 2.1 0 0 0 0-3L16.6 4.2a2.1 2.1 0 0 0-3 0L3 14.8V19a1 1 0 0 0 1 1zm9.6-14.6 5 5"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 16 4.5 4.5"/>
     </symbol>
     <symbol id="i-close" viewBox="0 0 24 24">
       <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/>
@@ -65,6 +75,9 @@
         <button type="button" class="icon-btn" id="homeBackBtn" aria-label="Bosh ekranga qaytish" title="Bosh ekran" hidden>
           <svg class="icon"><use href="#i-home"></use></svg>
         </button>
+        <button type="button" class="icon-btn" id="settingsBtn" aria-label="Sozlamalar: taymer, mavzu va statistika" title="Sozlamalar">
+          <svg class="icon"><use href="#i-settings"></use></svg>
+        </button>
         <button type="button" class="icon-btn" id="soundBtn" aria-label="Ovozni yoqish yoki o‘chirish" aria-pressed="true" title="Ovoz">
           <svg class="icon" id="soundOnIcon"><use href="#i-sound-on"></use></svg>
           <svg class="icon" id="soundOffIcon" hidden><use href="#i-sound-off"></use></svg>
@@ -77,80 +90,47 @@
 
     <!-- ============================ BOSH EKRAN ============================ -->
     <main class="home" id="homeView">
-      <section class="hero">
-        <div class="hero-art" aria-hidden="true">
-          <span class="hero-piece white"></span>
-          <span class="hero-piece black"><svg class="icon"><use href="#i-crown"></use></svg></span>
-          <span class="hero-piece white"></span>
-        </div>
-        <h2>Rus shashkasi</h2>
-        <p>Do‘stingiz bilan onlayn, botga qarshi yoki bitta telefonda o‘ynang.</p>
+      <section class="profile-bar" aria-label="O‘yinchi profili">
+        <span class="profile-avatar" id="playerAvatar" aria-hidden="true">O</span>
+        <span class="profile-copy">
+          <span class="profile-label">Sizning nikneymingiz</span>
+          <strong id="playerNickname">O‘yinchi</strong>
+        </span>
+        <span class="online-badge" id="onlineBadge" title="Hozir onlayn o‘yinchilar soni">
+          <span class="online-dot" aria-hidden="true"></span>
+          <span>Hozir onlayn: <strong id="onlineCount">0</strong></span>
+        </span>
+        <button type="button" class="icon-btn edit-nick-btn" id="editNicknameBtn" aria-label="Nikneymni o‘zgartirish" title="Nikneymni o‘zgartirish">
+          <svg class="icon"><use href="#i-pencil"></use></svg>
+        </button>
       </section>
 
       <div class="mode-list" aria-label="O‘yin rejimlari">
+        <button type="button" class="mode-btn mode-random" id="modeRandomBtn">
+          <span class="mode-icon" aria-hidden="true">⚔️</span>
+          <span class="mode-copy">
+            <strong>Tasodifiy raqib</strong>
+            <small>Tezda raqib toping va onlayn o‘ynang</small>
+          </span>
+          <svg class="icon mode-chevron"><use href="#i-chevron"></use></svg>
+        </button>
+        <button type="button" class="mode-btn mode-find" id="modeFindBtn">
+          <span class="mode-icon" aria-hidden="true">🔎</span>
+          <span class="mode-copy">
+            <strong>Nikneym bilan topish</strong>
+            <small>Onlayn o‘yinchilarni ko‘ring va chaqiring</small>
+          </span>
+          <svg class="icon mode-chevron"><use href="#i-chevron"></use></svg>
+        </button>
         <button type="button" class="mode-btn mode-bot" id="modeBotBtn">
           <span class="mode-icon" aria-hidden="true">🤖</span>
           <span class="mode-copy">
             <strong>Botga qarshi</strong>
-            <small>Oson, o‘rta yoki qiyin daraja</small>
-          </span>
-          <svg class="icon mode-chevron"><use href="#i-chevron"></use></svg>
-        </button>
-        <button type="button" class="mode-btn mode-online" id="modeOnlineBtn">
-          <span class="mode-icon" aria-hidden="true">🌐</span>
-          <span class="mode-copy">
-            <strong>Do‘st bilan onlayn</strong>
-            <small>Xona yarating yoki kod bilan qo‘shiling</small>
-          </span>
-          <svg class="icon mode-chevron"><use href="#i-chevron"></use></svg>
-        </button>
-        <button type="button" class="mode-btn mode-local" id="modeLocalBtn">
-          <span class="mode-icon" aria-hidden="true">👥</span>
-          <span class="mode-copy">
-            <strong>Bir telefonda (2 kishi)</strong>
-            <small>Navbatma-navbat o‘ynang</small>
+            <small>Oson, o‘rta yoki qiyin daraja — oflayn</small>
           </span>
           <svg class="icon mode-chevron"><use href="#i-chevron"></use></svg>
         </button>
       </div>
-
-      <section class="panel home-panel">
-        <div class="panel-head">
-          <span class="panel-title">Taymer</span>
-          <span class="mode-chip" id="timerChip">Cheksiz</span>
-        </div>
-        <div class="segmented" id="timerOptions" role="radiogroup" aria-label="Taymer">
-          <button type="button" class="seg-btn" data-timer="unlimited" role="radio" aria-checked="true">Cheksiz</button>
-          <button type="button" class="seg-btn" data-timer="3" role="radio" aria-checked="false">3 daqiqa</button>
-          <button type="button" class="seg-btn" data-timer="5" role="radio" aria-checked="false">5 daqiqa</button>
-        </div>
-        <p class="panel-note">Har bir o‘yinchiga alohida vaqt beriladi. 5 daqiqa — Blits.</p>
-      </section>
-
-      <section class="panel home-panel">
-        <div class="panel-head">
-          <span class="panel-title">Statistika</span>
-          <span class="mode-chip" id="streakChip">Seriya: 0</span>
-        </div>
-        <div class="score-grid four">
-          <div class="score-cell win"><strong id="homeWins">0</strong><span>G‘alaba</span></div>
-          <div class="score-cell lose"><strong id="homeLosses">0</strong><span>Mag‘lubiyat</span></div>
-          <div class="score-cell draw"><strong id="homeDraws">0</strong><span>Durang</span></div>
-          <div class="score-cell streak"><strong id="homeStreak">0</strong><span>Seriya</span></div>
-        </div>
-        <p class="panel-note">Eng uzun seriya: <strong id="homeBestStreak">0</strong> · Bot va onlayn o‘yinlar hisoblanadi.</p>
-      </section>
-
-      <section class="panel home-panel">
-        <div class="panel-head">
-          <span class="panel-title">Taxta mavzusi</span>
-          <span class="mode-chip" id="boardThemeChip">Klassik yog‘och</span>
-        </div>
-        <div class="segmented two" id="themeOptions" role="radiogroup" aria-label="Taxta mavzusi">
-          <button type="button" class="seg-btn" data-board-theme="classic" role="radio" aria-checked="true">Klassik yog‘och</button>
-          <button type="button" class="seg-btn" data-board-theme="dark" role="radio" aria-checked="false">To‘q mavzu</button>
-        </div>
-      </section>
 
       <p class="home-note">Rus shashkasi 8×8 · majburiy urish · damka · durang qoidalari</p>
     </main>
@@ -247,6 +227,84 @@
     <footer class="footer">Rus shashkasi qoidalari · Telegram Mini App</footer>
   </div>
 
+  <!-- ======================= Nikneym oynasi ======================= -->
+  <div class="modal-backdrop" id="nicknameModal" aria-hidden="true">
+    <section class="sheet sheet-compact" role="dialog" aria-modal="true" aria-labelledby="nicknameTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow">Profil</p>
+          <h2 id="nicknameTitle">Nikneymingizni kiriting</h2>
+        </div>
+        <button type="button" class="icon-btn sheet-close" id="nicknameClose" aria-label="Nikneym oynasini yopish">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <p class="sheet-note" id="nicknameHint">Telegramdagi ismingiz avtomatik taklif qilindi. O‘zingizga qulay nikneym tanlashingiz mumkin.</p>
+      <label class="field-label" for="nicknameInput">Nikneym</label>
+      <input class="text-input" id="nicknameInput" type="text" maxlength="20" autocomplete="nickname" placeholder="Masalan: Ali" enterkeyhint="done">
+      <p class="field-error" id="nicknameError" role="alert" hidden></p>
+      <button type="button" class="btn btn-primary btn-lg" id="nicknameSaveBtn">
+        <span>Saqlash</span>
+        <svg class="icon"><use href="#i-chevron"></use></svg>
+      </button>
+    </section>
+  </div>
+
+  <!-- ======================= Sozlamalar oynasi ======================= -->
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow">Sozlamalar</p>
+          <h2 id="settingsTitle">Taymer, mavzu va statistika</h2>
+        </div>
+        <button type="button" class="icon-btn sheet-close" id="settingsClose" aria-label="Sozlamalarni yopish">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <section class="panel home-panel">
+        <div class="panel-head">
+          <span class="panel-title">Taymer</span>
+          <span class="mode-chip" id="timerChip">Cheksiz</span>
+        </div>
+        <div class="segmented" id="timerOptions" role="radiogroup" aria-label="Taymer">
+          <button type="button" class="seg-btn" data-timer="unlimited" role="radio" aria-checked="true">Cheksiz</button>
+          <button type="button" class="seg-btn" data-timer="3" role="radio" aria-checked="false">3 daqiqa</button>
+          <button type="button" class="seg-btn" data-timer="5" role="radio" aria-checked="false">5 daqiqa</button>
+        </div>
+        <p class="panel-note">Har bir o‘yinchiga alohida vaqt beriladi. 5 daqiqa — Blits. Yangi o‘yin boshlanganda amal qiladi.</p>
+      </section>
+
+      <section class="panel home-panel">
+        <div class="panel-head">
+          <span class="panel-title">Taxta mavzusi</span>
+          <span class="mode-chip" id="boardThemeChip">Klassik yog‘och</span>
+        </div>
+        <div class="segmented two" id="themeOptions" role="radiogroup" aria-label="Taxta mavzusi">
+          <button type="button" class="seg-btn" data-board-theme="classic" role="radio" aria-checked="true">Klassik yog‘och</button>
+          <button type="button" class="seg-btn" data-board-theme="dark" role="radio" aria-checked="false">To‘q mavzu</button>
+        </div>
+      </section>
+
+      <section class="panel home-panel">
+        <div class="panel-head">
+          <span class="panel-title">Statistika</span>
+          <span class="mode-chip" id="streakChip">Seriya: 0</span>
+        </div>
+        <div class="score-grid four">
+          <div class="score-cell win"><strong id="homeWins">0</strong><span>G‘alaba</span></div>
+          <div class="score-cell lose"><strong id="homeLosses">0</strong><span>Mag‘lubiyat</span></div>
+          <div class="score-cell draw"><strong id="homeDraws">0</strong><span>Durang</span></div>
+          <div class="score-cell streak"><strong id="homeStreak">0</strong><span>Seriya</span></div>
+        </div>
+        <p class="panel-note">Eng uzun seriya: <strong id="homeBestStreak">0</strong> · Bot va onlayn o‘yinlar hisoblanadi.</p>
+      </section>
+    </section>
+  </div>
+
   <!-- ======================= Bot sozlamalari oynasi ======================= -->
   <div class="modal-backdrop" id="setupModal" aria-hidden="true">
     <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
@@ -306,56 +364,78 @@
     </section>
   </div>
 
-  <!-- ======================= Onlayn o‘yin oynasi ======================= -->
-  <div class="modal-backdrop" id="onlineModal" aria-hidden="true">
-    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="onlineTitle">
+  <!-- ======================= Tasodifiy raqib qidirish oynasi ======================= -->
+  <div class="modal-backdrop" id="searchModal" aria-hidden="true">
+    <section class="sheet sheet-compact search-sheet" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="search-anim" id="searchAnim" aria-hidden="true">
+        <span class="search-ring"></span>
+        <span class="search-ring delay"></span>
+        <span class="search-piece">♟</span>
+      </div>
+      <h2 id="searchTitle">Raqib qidirilmoqda...</h2>
+      <p class="search-sub" id="searchSub">Sizni navbatga qo‘ydik. Kimdir qo‘shilishi bilan o‘yin avtomatik boshlanadi.</p>
+      <div class="search-fallback" id="searchFallback" hidden>
+        <button type="button" class="btn btn-primary btn-lg" id="searchBotBtn">
+          <span>Hozircha bo‘sh raqib yo‘q — Bot bilan o‘ynaysizmi?</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="searchRetryBtn">Yana qidirish</button>
+      </div>
+      <button type="button" class="btn btn-ghost" id="searchCancelBtn">Bekor qilish</button>
+    </section>
+  </div>
+
+  <!-- ======================= Onlayn o‘yinchilar oynasi ======================= -->
+  <div class="modal-backdrop" id="playersModal" aria-hidden="true">
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="playersTitle">
       <div class="sheet-handle" aria-hidden="true"></div>
       <div class="sheet-head">
         <div>
-          <p class="eyebrow">Do‘st bilan</p>
-          <h2 id="onlineTitle">Onlayn o‘yin</h2>
+          <p class="eyebrow">Onlayn</p>
+          <h2 id="playersTitle">Nikneym bilan topish</h2>
         </div>
-        <button type="button" class="icon-btn sheet-close" id="onlineClose" aria-label="Onlayn oynani yopish">
+        <button type="button" class="icon-btn sheet-close" id="playersClose" aria-label="O‘yinchilar oynasini yopish">
           <svg class="icon"><use href="#i-close"></use></svg>
         </button>
       </div>
 
-      <p class="online-name" id="onlineNameLine">Sizning ismingiz: O‘yinchi</p>
-
-      <button type="button" class="btn btn-primary btn-lg" id="createRoomBtn">
-        <span>Xona yaratish</span>
-        <svg class="icon"><use href="#i-chevron"></use></svg>
-      </button>
-
-      <div class="room-box" id="roomBox" hidden>
-        <p class="room-label">Xona kodi</p>
-        <div class="room-code" id="roomCode">0000</div>
-        <label class="field-label" for="roomLink">Tayyor havola</label>
-        <input class="room-link" id="roomLink" type="text" readonly value="">
-        <div class="room-actions">
-          <button type="button" class="btn btn-primary" id="shareRoomBtn">
-            <svg class="icon"><use href="#i-share"></use></svg>
-            <span>Guruhga / do‘stga ulashish</span>
-          </button>
-          <div class="room-actions-row">
-            <button type="button" class="btn btn-ghost" id="copyRoomBtn">Havolani nusxalash</button>
-            <button type="button" class="btn btn-ghost" id="leaveRoomBtn">Xonani bekor qilish</button>
-          </div>
-        </div>
+      <div class="search-field">
+        <svg class="icon search-field-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+        <input class="text-input search-input" id="playerSearchInput" type="search" maxlength="20" autocomplete="off" placeholder="Nikneym bo‘yicha qidirish..." aria-label="Nikneym bo‘yicha qidirish">
       </div>
 
-      <div class="online-divider"><span>yoki kod bilan qo‘shiling</span></div>
-
-      <div class="join-row">
-        <input class="code-input" id="joinCodeInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="4829" aria-label="4 xonali xona kodi">
-        <button type="button" class="btn btn-primary" id="joinRoomBtn">Qo‘shilish</button>
+      <div class="online-status" id="playersStatusWrap" role="status" aria-live="polite">
+        <span class="spinner" id="playersSpinner" aria-hidden="true" hidden></span>
+        <span id="playersStatus">Onlayn o‘yinchilar yuklanmoqda…</span>
       </div>
 
-      <div class="online-status" id="onlineStatusWrap" role="status" aria-live="polite">
-        <span class="spinner" id="onlineSpinner" aria-hidden="true" hidden></span>
-        <span id="onlineStatus">Xona yarating yoki do‘stingizning 4 xonali kodini kiriting.</span>
+      <div class="players-list" id="playersList"></div>
+    </section>
+  </div>
+
+  <!-- ======================= Chaqiruv oynasi ======================= -->
+  <div class="modal-backdrop" id="inviteModal" aria-hidden="true">
+    <section class="sheet sheet-compact" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <p class="eyebrow">Taklif</p>
+      <h2 id="inviteTitle">Sizni o‘yinga chaqiryapti</h2>
+      <p class="invite-text" id="inviteText"><strong id="inviteFromName">O‘yinchi</strong> sizni o‘yinga chaqiryapti</p>
+      <div class="invite-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="inviteAcceptBtn">Qabul qilish</button>
+        <button type="button" class="btn btn-ghost" id="inviteDeclineBtn">Rad etish</button>
       </div>
-      <p class="sheet-note">Ulanish PeerJS (WebRTC) orqali to‘g‘ridan-to‘g‘ri amalga oshadi — ro‘yxatdan o‘tish shart emas. Xona yaratgan o‘yinchi oq donalar bilan birinchi yuradi.</p>
+    </section>
+  </div>
+
+  <!-- ======================= Onlayn xato / aloqa oynasi ======================= -->
+  <div class="modal-backdrop" id="onlineErrorModal" aria-hidden="true">
+    <section class="sheet sheet-compact" role="dialog" aria-modal="true" aria-labelledby="onlineErrorTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h2 id="onlineErrorTitle">Onlayn rejim hali ulanmagan</h2>
+      <p class="invite-text" id="onlineErrorText">Onlayn rejim hali ulanmagan (firebase-config.js ni to‘ldiring)</p>
+      <div class="invite-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="onlineErrorBtn">Tushunarli</button>
+      </div>
     </section>
   </div>
 
@@ -429,6 +509,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Firebase Web SDK v10 (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="firebase-config.js"></script>
   <script src="core.js"></script>
   <script src="game.js"></script>
 </body>

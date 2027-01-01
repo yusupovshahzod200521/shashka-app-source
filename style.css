@@ -1311,12 +1311,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .mode-btn:active { transform: scale(0.98); }
 .mode-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.mode-online {
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--teal) 11%, transparent), transparent 62%),
-    var(--card);
-}
-
 .mode-icon {
   width: 48px;
   height: 48px;
@@ -1327,11 +1321,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-size: 24px;
   background: var(--accent-soft);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
-}
-
-.mode-online .mode-icon {
-  background: color-mix(in srgb, var(--teal) 16%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 28%, transparent);
 }
 
 .mode-copy { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
@@ -1515,113 +1504,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-size: 12.5px;
 }
 
-/* --------------------------- Onlayn o‘yin oynasi --------------------------- */
-
-.online-name {
-  margin: 0 0 12px;
-  padding: 9px 12px;
-  border-radius: 13px;
-  border: 1px solid var(--border);
-  background: var(--card-2);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--hint);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.room-box {
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 18px;
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
-  background:
-    linear-gradient(135deg, var(--accent-soft), transparent 70%),
-    var(--card-2);
-  animation: resultIn 0.3s ease both;
-}
-
-.room-label {
-  margin: 0;
-  text-align: center;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--hint);
-}
-
-.room-code {
-  margin: 2px 0 10px;
-  text-align: center;
-  font-size: 38px;
-  line-height: 1.1;
-  font-weight: 850;
-  letter-spacing: 0.14em;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.room-link {
-  width: 100%;
-  margin-top: 6px;
-  padding: 10px 11px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 11.5px;
-  -webkit-user-select: all;
-  user-select: all;
-}
-
-.room-actions { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
-.room-actions .btn { width: 100%; }
-.room-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.room-actions-row .btn { min-height: 42px; padding: 8px 6px; border-radius: 13px; font-size: 11px; }
-
-.online-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 14px 0 10px;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--hint);
-}
-
-.online-divider::before,
-.online-divider::after { content: ""; height: 1px; flex: 1 1 auto; background: var(--border); }
-
-.join-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-
-.code-input {
-  min-height: 50px;
-  width: 100%;
-  padding: 10px 14px;
-  border-radius: 15px;
-  border: 1px solid var(--border);
-  background: var(--card-2);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 20px;
-  font-weight: 850;
-  letter-spacing: 0.22em;
-  text-align: center;
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.code-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-.join-row .btn { min-height: 50px; padding: 10px 16px; }
+/* --------------------------- Onlayn holat qatori --------------------------- */
 
 .online-status {
   display: flex;
@@ -1733,5 +1616,397 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .player-name { max-width: 70px; }
   .meta-chip { font-size: 10px; padding: 3px 7px; gap: 4px; }
   .clock { min-width: 38px; padding: 1px 5px; font-size: 10.5px; }
-  .room-code { font-size: 34px; }
+}
+
+/* ==========================================================================
+   YANGILANISH: profil, 3 ta asosiy rejim, Firebase onlayn oynalari
+   ========================================================================== */
+
+/* --------------------------- Profil paneli --------------------------- */
+
+.profile-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 65%),
+    var(--card);
+  box-shadow: var(--shadow-card);
+}
+
+.profile-avatar {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: linear-gradient(140deg, var(--accent), color-mix(in srgb, var(--accent) 62%, #000 38%));
+  color: var(--accent-text);
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.profile-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.profile-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--hint);
+}
+
+.profile-copy strong {
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edit-nick-btn {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 13px;
+  box-shadow: none;
+}
+
+.online-badge {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--hint);
+}
+
+.online-badge strong {
+  color: var(--text);
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--win);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--win) 22%, transparent);
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+/* --------------------------- Bosh ekran rejimlari --------------------------- */
+
+.mode-random {
+  min-height: 112px;
+  padding: 17px 16px;
+  gap: 14px;
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 76%, #000 24%));
+  color: var(--accent-text);
+  box-shadow:
+    0 16px 34px color-mix(in srgb, var(--accent) 30%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.mode-random .mode-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 19px;
+  font-size: 29px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26);
+}
+
+.mode-random .mode-copy strong { font-size: 20px; letter-spacing: -0.025em; }
+.mode-random .mode-copy small { color: color-mix(in srgb, var(--accent-text) 76%, transparent); font-size: 12px; }
+.mode-random .mode-chevron { color: inherit; opacity: 0.82; }
+
+.mode-find {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--teal) 15%, transparent), transparent 62%),
+    var(--card);
+}
+
+.mode-find .mode-icon {
+  background: color-mix(in srgb, var(--teal) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--teal) 30%, transparent);
+}
+
+/* --------------------------- Matn kiritish maydonlari --------------------------- */
+
+.text-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 14px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.text-input::placeholder { color: color-mix(in srgb, var(--hint) 82%, transparent); font-weight: 600; }
+.text-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field-error {
+  margin: 7px 2px 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--lose);
+}
+
+#nicknameModal .sheet .field-label { display: block; margin: 12px 2px 6px; }
+#nicknameModal .sheet .btn-lg { margin-top: 14px; }
+
+/* --------------------------- Raqib qidirish oynasi --------------------------- */
+
+.search-sheet { text-align: center; }
+
+.search-anim {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 8px auto 16px;
+  display: grid;
+  place-items: center;
+}
+
+.search-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 62%, transparent);
+  animation: searchPulse 2s ease-out infinite;
+}
+
+.search-ring.delay { animation-delay: 0.9s; }
+
+.search-piece {
+  position: relative;
+  z-index: 1;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 30px;
+  color: var(--accent-text);
+  background: linear-gradient(140deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #000 30%));
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+  animation: pieceFloat 1.8s ease-in-out infinite;
+}
+
+@keyframes searchPulse {
+  0% { transform: scale(0.62); opacity: 0.9; }
+  100% { transform: scale(1.12); opacity: 0; }
+}
+
+@keyframes pieceFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-6px) rotate(4deg); }
+}
+
+.search-sheet h2 {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.15;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+}
+
+.search-sub {
+  margin: 8px auto 16px;
+  max-width: 320px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--hint);
+}
+
+.search-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+  animation: resultIn 0.3s ease both;
+}
+
+.search-fallback .btn-lg { min-height: 58px; font-size: 13.5px; line-height: 1.25; }
+.search-sheet > .btn-ghost { width: 100%; }
+
+/* --------------------------- O‘yinchilar ro‘yxati --------------------------- */
+
+.search-field { position: relative; margin-bottom: 10px; }
+
+.search-field-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translateY(-50%);
+  color: var(--hint);
+  pointer-events: none;
+}
+
+.search-input { padding-left: 40px; font-size: 14px; }
+.search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+.players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  max-height: 48vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 2px;
+}
+
+.player-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 17px;
+  border: 1px solid var(--border);
+  background: var(--card-2);
+}
+
+.player-row.self { border-color: color-mix(in srgb, var(--accent) 38%, var(--border)); }
+
+.player-avatar {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--teal) 18%, transparent);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.player-row.self .player-avatar {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.player-meta {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.player-meta strong {
+  font-size: 14px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 750;
+  color: var(--hint);
+}
+
+.player-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hint);
+}
+
+.player-row.free .player-status { color: var(--win); }
+.player-row.free .player-status::before { background: var(--win); box-shadow: 0 0 0 3px color-mix(in srgb, var(--win) 20%, transparent); }
+.player-row.busy .player-status { color: var(--draw); }
+.player-row.busy .player-status::before { background: var(--draw); }
+
+.player-row .btn {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 11.5px;
+}
+
+.players-empty {
+  padding: 18px 10px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--hint);
+}
+
+/* --------------------------- Chaqiruv / xato oynasi --------------------------- */
+
+#inviteModal .sheet,
+#onlineErrorModal .sheet,
+#searchModal .sheet { text-align: center; }
+
+.invite-text {
+  margin: 8px auto 16px;
+  max-width: 320px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--hint);
+}
+
+.invite-text strong { color: var(--text); font-weight: 850; }
+
+.invite-actions { display: flex; flex-direction: column; gap: 8px; }
+.invite-actions .btn { width: 100%; }
+
+/* --------------------------- Kichik moslashuvlar --------------------------- */
+
+@media (min-width: 900px) {
+  .mode-random { min-height: 124px; padding: 20px 22px; }
+  .mode-random .mode-copy strong { font-size: 22px; }
+}
+
+@media (max-width: 365px) {
+  .mode-random { min-height: 100px; padding: 13px 12px; gap: 11px; }
+  .mode-random .mode-icon { width: 50px; height: 50px; border-radius: 16px; font-size: 25px; }
+  .mode-random .mode-copy strong { font-size: 17.5px; }
+  .profile-copy strong { font-size: 16px; }
+  .profile-avatar { width: 42px; height: 42px; font-size: 18px; border-radius: 14px; }
+  .players-list { max-height: 42vh; }
 }
