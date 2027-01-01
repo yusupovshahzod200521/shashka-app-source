@@ -10,6 +10,9 @@ logs/
 bin/cloudflared
 bin/cloudflared.download
 
+# Python manba fayllari ham ommaviy GitHub'ga yuklanmaydi
+*.py
+
 # Python muhiti
 __pycache__/
 *.pyc
