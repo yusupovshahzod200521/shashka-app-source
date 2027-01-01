@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="Shashka — rus shashkasi (8×8). Telegram Mini App uchun zamonaviy o'yin: majburiy urish, damka, uch xil bot darajasi.">
+  <title>Shashka — Rus shashkasi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131c28'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23f4ead6'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23d8c29e'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23b07a23'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <!-- Inline ikonkalar -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-crown" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M2.8 8.1a1 1 0 0 1 1.55-.44L7.6 10.2l3.56-5.34a1 1 0 0 1 1.68 0l3.56 5.34 3.25-2.54a1 1 0 0 1 1.6 1.02l-1.9 9.32H4.65L2.72 9.1a1 1 0 0 1 .08-1zm2.8 11.4h13.6v1.8H5.6v-1.8z"/>
+    </symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4zm11.2-.9a5 5 0 0 1 0 6.8m2.5-9.2a8.5 8.5 0 0 1 0 11.6"/>
+    </symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4zm11.5 0 5 5m0-5-5 5"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9.6 9.3a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.3 1-1.3 2"/>
+      <circle cx="12" cy="17" r="1.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8.5 7 4 11.5 8.5 16M4.5 11.5H14a5.5 5.5 0 0 1 0 11h-2"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 0 0-14.6-4.2L4 8.3M4 4.5v3.8h3.8M4 13a8 8 0 0 0 14.6 4.2L20 15.7m0 3.8v-3.8h-3.8"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h9m4 0h3M4 17h3m4 0h9M4 12h2m4 0h10M15 4.5v5M9 14.5v5M8 9.5v5"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/>
+    </symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-disc"><svg class="icon"><use href="#i-crown"></use></svg></span>
+        </div>
+        <div class="brand-copy">
+          <h1>Shashka</h1>
+          <p>Rus shashkasi · 8×8</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="soundBtn" aria-label="Ovozni yoqish yoki o‘chirish" aria-pressed="true" title="Ovoz">
+          <svg class="icon" id="soundOnIcon"><use href="#i-sound-on"></use></svg>
+          <svg class="icon" id="soundOffIcon" hidden><use href="#i-sound-off"></use></svg>
+        </button>
+        <button type="button" class="icon-btn" id="rulesBtn" aria-label="O‘yin qoidalari" title="Qoidalar">
+          <svg class="icon"><use href="#i-help"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="play-area" aria-label="O‘yin maydoni">
+        <div class="match-strip">
+          <div class="player-badge" id="bottomPlayer">
+            <span class="mini-disc white" aria-hidden="true"></span>
+            <span class="player-name">Siz</span>
+          </div>
+          <div class="turn-pill" id="turnPill"><span class="turn-dot" aria-hidden="true"></span><span id="turnPillText">Yangi o‘yin</span></div>
+          <div class="player-badge" id="topPlayer">
+            <span class="player-name">Bot</span>
+            <span class="mini-disc black" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="board-shell">
+          <div class="board-frame">
+            <div class="board" id="board" role="grid" aria-label="Shashka taxtasi" aria-busy="false">
+              <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-line" id="statusLine" role="status" aria-live="polite">
+          <span class="status-bullet" aria-hidden="true"></span>
+          <span id="statusText">Yangi o‘yinni sozlang.</span>
+        </div>
+
+        <div class="result-card" id="resultCard" hidden>
+          <div class="result-icon" id="resultIcon" aria-hidden="true">♛</div>
+          <div class="result-copy">
+            <strong id="resultTitle">G‘alaba!</strong>
+            <span id="resultText">Ajoyib o‘yin!</span>
+          </div>
+          <button type="button" class="btn btn-small" id="resultAgainBtn">
+            <svg class="icon"><use href="#i-refresh"></use></svg>
+            <span>Yana o‘ynash</span>
+          </button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Boshqaruv paneli">
+        <section class="panel score-panel">
+          <div class="panel-head">
+            <span class="panel-title">Hisob</span>
+            <span class="mode-chip" id="modeChip">Normal</span>
+          </div>
+          <div class="score-grid">
+            <div class="score-cell win">
+              <strong id="winsCount">0</strong>
+              <span>G‘alaba</span>
+            </div>
+            <div class="score-cell lose">
+              <strong id="lossesCount">0</strong>
+              <span>Mag‘lubiyat</span>
+            </div>
+            <div class="score-cell draw">
+              <strong id="drawsCount">0</strong>
+              <span>Durang</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel info-panel">
+          <div class="info-row"><span>Sizning rangingiz</span><strong id="sideLabel">Oq</strong></div>
+          <div class="info-row"><span>Raqib</span><strong id="levelLabel">Normal bot</strong></div>
+          <div class="info-row"><span>Yurishlar</span><strong id="moveCount">0</strong></div>
+        </section>
+
+        <div class="actions" aria-label="O‘yin tugmalari">
+          <button type="button" class="btn btn-primary" id="restartBtn">
+            <svg class="icon"><use href="#i-refresh"></use></svg>
+            <span>Qayta boshlash</span>
+          </button>
+          <div class="actions-row">
+            <button type="button" class="btn btn-ghost" id="undoBtn" disabled>
+              <svg class="icon"><use href="#i-undo"></use></svg>
+              <span>Orqaga</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="newBtn">
+              <svg class="icon"><use href="#i-settings"></use></svg>
+              <span>Sozlamalar</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="hint-text">Maslahat: donani tanlab, yoritilgan katakka bosing. Urish imkoni bo‘lsa, bot ham, siz ham faqat urasiz.</p>
+      </aside>
+    </main>
+
+    <footer class="footer">Rus shashkasi qoidalari · Telegram Mini App</footer>
+  </div>
+
+  <!-- Yangi o'yin / sozlamalar oynasi -->
+  <div class="modal-backdrop" id="setupModal" aria-hidden="true">
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow">Yangi o‘yin</p>
+          <h2 id="setupTitle">Sozlamalarni tanlang</h2>
+        </div>
+        <button type="button" class="icon-btn sheet-close" id="setupClose" aria-label="Sozlamalarni yopish" hidden>
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="colorLabel">Rangingiz</span>
+        <div class="segmented" id="colorOptions" role="radiogroup" aria-labelledby="colorLabel">
+          <button type="button" class="seg-btn active" data-color="white" role="radio" aria-checked="true">
+            <span class="mini-disc white" aria-hidden="true"></span><span>Oq</span>
+          </button>
+          <button type="button" class="seg-btn" data-color="black" role="radio" aria-checked="false">
+            <span class="mini-disc black" aria-hidden="true"></span><span>Qora</span>
+          </button>
+          <button type="button" class="seg-btn" data-color="random" role="radio" aria-checked="false">
+            <span class="dice" aria-hidden="true">🎲</span><span>Tasodifiy</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="levelLabelSetup">Bot darajasi</span>
+        <div class="level-list" id="levelOptions" role="radiogroup" aria-labelledby="levelLabelSetup">
+          <button type="button" class="level-card" data-level="easy" role="radio" aria-checked="false">
+            <span class="level-icon" aria-hidden="true">🙂</span>
+            <span class="level-copy"><strong>Oddiy</strong><small>Tez, sodda va tasodifiy yurishlar</small></span>
+            <span class="radio-dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="level-card active" data-level="normal" role="radio" aria-checked="true">
+            <span class="level-icon" aria-hidden="true">🧠</span>
+            <span class="level-copy"><strong>Normal</strong><small>Minimax: 3–4 yurish oldindan hisoblaydi</small></span>
+            <span class="radio-dot" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="level-card" data-level="hard" role="radio" aria-checked="false">
+            <span class="level-icon" aria-hidden="true">🔥</span>
+            <span class="level-copy"><strong>Qiyin</strong><small>Alpha-Beta: 6+ yurish, vaqt chegarasi bilan</small></span>
+            <span class="radio-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="sheet-note" id="setupNote">Normal: bot 3–4 yurishni oldindan ko‘radi. Telefonda qotib qolmasligi uchun vaqt chegarasi bor.</p>
+
+      <button type="button" class="btn btn-primary btn-lg" id="startBtn">
+        <span>O‘yinni boshlash</span>
+        <svg class="icon"><use href="#i-chevron"></use></svg>
+      </button>
+    </section>
+  </div>
+
+  <!-- Qoidalar oynasi -->
+  <div class="modal-backdrop" id="rulesModal" aria-hidden="true">
+    <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow">Qo‘llanma</p>
+          <h2 id="rulesTitle">Rus shashkasi qoidalari</h2>
+        </div>
+        <button type="button" class="icon-btn sheet-close" id="rulesClose" aria-label="Qoidalarni yopish">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <ul class="rules-list">
+        <li><strong>Maqsad.</strong> Raqibning barcha donalarini urib tashlang yoki uni yurishsiz qoldiring. Yurishi qolmagan tomon yutqazadi.</li>
+        <li><strong>Majburiy urish.</strong> Urish imkoni bo‘lsa, faqat urish yurishi mumkin. Zanjirli urishni oxirigacha davom ettirish shart.</li>
+        <li><strong>Orqaga urish.</strong> Oddiy dona ham orqaga (orqaga yo‘nalishda) ura oladi, lekin faqat oldinga yuradi.</li>
+        <li><strong>Damka.</strong> Oddiy dona oxirgi qatorga yetganda damkaga aylanadi. Damka diagonal bo‘ylab istalgan masofaga yuradi va uzoqdagi raqib donasidan keyingi istalgan bo‘sh katakka qo‘nib uradi.</li>
+        <li><strong>Promotsiya urish paytida.</strong> Oddiy dona urish zanjirida oxirgi qatorga yetsa, darhol damkaga aylanadi va urishni damka sifatida davom ettiradi.</li>
+        <li><strong>Durang.</strong> Bir xil pozitsiya bir xil navbat bilan 3 marta takrorlansa; ketma-ket 15 tadan (30 ply) faqat damkalar urishsiz yursa; 3 va undan ortiq damka yolg‘iz damkani 15 yurishda ura olmasa; bitta damkaga qarshi bitta damka qolganda.</li>
+        <li><strong>Qoida.</strong> Yurishlar faqat qora kataklarda (a1, c1, ...) amalga oshiriladi.</li>
+      </ul>
+      <button type="button" class="btn btn-primary btn-lg" id="rulesOkBtn">Tushunarli</button>
+    </section>
+  </div>
+
+  <!-- Bir nechta urish varianti bir katakka tugasa, tanlash oynasi -->
+  <div class="modal-backdrop" id="choiceModal" aria-hidden="true">
+    <section class="sheet sheet-compact" role="dialog" aria-modal="true" aria-labelledby="choiceTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <div>
+          <p class="eyebrow">Urish varianti</p>
+          <h2 id="choiceTitle">Qaysi yo‘lni tanlaysiz?</h2>
+        </div>
+        <button type="button" class="icon-btn sheet-close" id="choiceClose" aria-label="Tanlovni yopish">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="choice-list" id="choiceList"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="core.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

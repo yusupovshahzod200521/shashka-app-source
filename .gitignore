@@ -1,0 +1,23 @@
+# Maxfiy ma'lumotlar — GitHub'ga ASLO yuklanmaydi
+.env
+.env.*
+!.env.example
+*.log
+logs/
+.runtime/
+
+# Katta binary va yuklab olingan fayllar (xizmat kerak bo‘lsa o‘zi yuklab oladi)
+bin/cloudflared
+bin/cloudflared.download
+
+# Python muhiti
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Tahrirlovchi / OS
+.DS_Store
+*.swp
+.idea/
+.vscode/
